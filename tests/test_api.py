@@ -44,6 +44,18 @@ def test_create_and_retrieve_task(client):
     assert retrieved.get_json()["tasks"] == [task]
 
 
+def test_tasks_are_returned_newest_first(client):
+    first = client.post("/api/tasks", json={"title": "First"}).get_json()["task"]
+    second = client.post("/api/tasks", json={"title": "Second"}).get_json()["task"]
+
+    response = client.get("/api/tasks")
+    assert response.status_code == 200
+    assert [task["id"] for task in response.get_json()["tasks"]] == [
+        second["id"],
+        first["id"],
+    ]
+
+
 def test_create_task_with_invalid_input(client):
     for payload in (
         {},
