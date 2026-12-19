@@ -1,6 +1,6 @@
 "use strict";
 
-const API_URL = "http://127.0.0.1:5000/api/task";
+const API_URL = "http://127.0.0.1:5000/api/tasks";
 const STATUSES = [
   { value: "pending", label: "Pending" },
   { value: "in_progress", label: "In progress" },
@@ -125,7 +125,7 @@ function makeTaskCard(task) {
 function updateSummary(tasks) {
   document.querySelector("#total-count").textContent = String(tasks.length);
   document.querySelector("#progress-count").textContent =
-    String(tasks.filter((task) => task.status === "in-progress").length);
+    String(tasks.filter((task) => task.status === "in_progress").length);
   document.querySelector("#completed-count").textContent =
     String(tasks.filter((task) => task.status === "completed").length);
 }

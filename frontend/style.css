@@ -31,7 +31,7 @@ h1 { margin: 0; font-size: clamp(32px, 5vw, 43px); line-height: 1.15; }
 .summary-card { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; }
 .summary-label { color: var(--muted); font-size: 12px; font-weight: 500; }
 .summary-card strong { color: #263248; font-family: "Segoe UI", "Helvetica Neue", sans-serif; font-size: 25px; }
-.content-grid { display grid; grid-template-columns: minmax(0, 1.6fr) minmax(290px, .9fr); align-items: start; gap: 22px; }
+.content-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(290px, .9fr); align-items: start; gap: 22px; }
 .panel { padding: 25px; }
 .panel-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 23px; }
 .panel-heading .eyebrow { margin-bottom: 5px; }
