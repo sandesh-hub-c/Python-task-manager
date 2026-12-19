@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">YOUR WORKSPACE</p>
+        <h1>Task manager</h1>
+        <p class="subtitle">Keep your priorities clear and your work moving.</p>
+      </div>
+      <div class="date-chip" id="today-label" aria-label="Today"></div>
+    </header>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="summary-grid" aria-label="Task summary">
+      <article class="summary-card">
+        <span class="summary-label">Total tasks</span>
+        <strong id="total-count">—</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">In progress</span>
+        <strong id="progress-count">—</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Completed</span>
+        <strong id="completed-count">—</strong>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel task-panel" aria-labelledby="tasks-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h2 id="tasks-heading">Your tasks</h2>
+          </div>
+          <button class="button button-secondary" id="refresh-button" type="button">Refresh</button>
+        </div>
+        <div id="task-list" class="task-list" aria-live="polite">
+          <div class="state-message">Loading your tasks…</div>
+        </div>
+      </section>
+
+      <section class="panel form-panel" aria-labelledby="create-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">MAKE IT HAPPEN</p>
+            <h2 id="create-heading">New task</h2>
+          </div>
+          <span class="plus-icon" aria-hidden="true">+</span>
+        </div>
+        <form id="task-form">
+          <label for="title">Task title <span class="required">*</span></label>
+          <input id="title" name="title" type="text" maxlength="200" placeholder="e.g. Prepare project update" required>
+
+          <label for="description">Description <span class="optional">Optional</span></label>
+          <textarea id="description" name="description" rows="5" maxlength="2000" placeholder="Add a few details to help you get started…"></textarea>
+
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option value="pending">Pending</option>
+            <option value="in_progress">In progress</option>
+            <option value="completed">Completed</option>
+          </select>
+
+          <button class="button button-primary submit-button" id="submit-button" type="submit">Create task <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+    </section>
+    <footer>Small steps, steady progress.</footer>
+  </main>
+</body>
+</html>
