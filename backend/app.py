@@ -41,7 +41,7 @@ def validate_fields(data, partial=False):
             return f"Description must be at most {MAX_DESCRIPTION_LENGTH} characters."
     if "status" in data:
         status = data["status"]
-        if not isinstance(status, str) or status not in VALID_STATUSES:
+        if not isinstance(status, str):
             return f"Status must be one of: {', '.join(sorted(VALID_STATUSES))}."
     return None
 

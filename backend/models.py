@@ -26,7 +26,7 @@ class Task:
 def list_tasks(database_path=None):
     with get_connection(database_path) as connection:
         rows = connection.execute(
-            "SELECT id, title, description, status, created_at FROM tasks ORDER BY id DESC"
+            "SELECT id, title, description, status, created_at FROM tasks ORDER BY id ASC"
         ).fetchall()
     return [Task.from_row(row) for row in rows]
 
